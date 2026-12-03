@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">نجوم</string>
+    <string name="widget_today_description">نمایش تاریخ امروز شمسی در صفحه اصلی</string>
+    <string name="widget_agenda_description">نمایش سه برنامه نزدیک در صفحه اصلی</string>
+</resources>

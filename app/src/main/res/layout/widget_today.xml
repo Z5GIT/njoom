@@ -1,0 +1,51 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_today_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_today_background"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:layoutDirection="rtl">
+
+    <TextView
+        android:id="@+id/widget_weekday"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/vazirmatn_medium"
+        android:gravity="center"
+        android:text="شنبه"
+        android:textColor="#806C5C"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/widget_day"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/vazirmatn_bold"
+        android:gravity="center"
+        android:text="۱۲"
+        android:textColor="#D97932"
+        android:textSize="42sp" />
+
+    <TextView
+        android:id="@+id/widget_month_year"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/vazirmatn_medium"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="آذر ۱۴۰۵"
+        android:textColor="#4B4037"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/widget_today_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/vazirmatn_regular"
+        android:gravity="center"
+        android:text="تقویم نجوم"
+        android:textColor="#9A8B7D"
+        android:textSize="9sp" />
+</LinearLayout>
