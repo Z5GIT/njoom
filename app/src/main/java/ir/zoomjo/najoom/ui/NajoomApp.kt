@@ -307,7 +307,26 @@ fun NajoomApp() {
     }
 }
 
-private fun appTypography(): Typography = Typography(fontFamily = Vazirmatn)
+private fun appTypography(): Typography {
+    val base = Typography()
+    return Typography(
+        displayLarge = base.displayLarge.copy(fontFamily = Vazirmatn),
+        displayMedium = base.displayMedium.copy(fontFamily = Vazirmatn),
+        displaySmall = base.displaySmall.copy(fontFamily = Vazirmatn),
+        headlineLarge = base.headlineLarge.copy(fontFamily = Vazirmatn),
+        headlineMedium = base.headlineMedium.copy(fontFamily = Vazirmatn),
+        headlineSmall = base.headlineSmall.copy(fontFamily = Vazirmatn),
+        titleLarge = base.titleLarge.copy(fontFamily = Vazirmatn),
+        titleMedium = base.titleMedium.copy(fontFamily = Vazirmatn),
+        titleSmall = base.titleSmall.copy(fontFamily = Vazirmatn),
+        bodyLarge = base.bodyLarge.copy(fontFamily = Vazirmatn),
+        bodyMedium = base.bodyMedium.copy(fontFamily = Vazirmatn),
+        bodySmall = base.bodySmall.copy(fontFamily = Vazirmatn),
+        labelLarge = base.labelLarge.copy(fontFamily = Vazirmatn),
+        labelMedium = base.labelMedium.copy(fontFamily = Vazirmatn),
+        labelSmall = base.labelSmall.copy(fontFamily = Vazirmatn)
+    )
+}
 
 private fun notificationsEnabled(context: android.content.Context): Boolean =
     NotificationManagerCompat.from(context).areNotificationsEnabled() &&
