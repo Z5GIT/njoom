@@ -1,0 +1,106 @@
+package ir.zoomjo.najoom.calendar
+
+import android.icu.util.PersianCalendar
+import java.util.Calendar
+import java.util.Locale
+
+data class CalendarDay(
+    val timestamp: Long,
+    val dayNumber: Int,
+    val belongsToVisibleMonth: Boolean
+)
+
+object PersianCalendarUtils {
+    private val monthNames = listOf(
+        "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+        "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
+    )
+
+    fun monthTitle(monthOffset: Int): String {
+        val calendar = PersianCalendar().apply {
+            timeInMillis = System.currentTimeMillis()
+            set(Calendar.DAY_OF_MONTH, 1)
+            add(Calendar.MONTH, monthOffset)
+        }
+        return "${monthNames[calendar.get(Calendar.MONTH)]} ${calendar.get(Calendar.YEAR).toPersianDigits()}"
+    }
+
+    fun dateKey(timestamp: Long): String {
+        val calendar = PersianCalendar().apply { timeInMillis = timestamp }
+        return String.format(
+            Locale.ROOT,
+            "%04d-%02d-%02d",
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH) + 1,
+            calendar.get(Calendar.DAY_OF_MONTH)
+        )
+    }
+
+    fun dateLabel(timestamp: Long): String {
+        val calendar = PersianCalendar().apply { timeInMillis = timestamp }
+        val day = calendar.get(Calendar.DAY_OF_MONTH)
+        val month = monthNames[calendar.get(Calendar.MONTH)]
+        val year = calendar.get(Calendar.YEAR)
+        return "${day.toString().toPersianDigits()} $month ${year.toString().toPersianDigits()}"
+    }
+
+    fun monthGrid(monthOffset: Int): List<CalendarDay> {
+        val firstOfMonth = PersianCalendar().apply {
+            timeInMillis = System.currentTimeMillis()
+            set(Calendar.DAY_OF_MONTH, 1)
+            add(Calendar.MONTH, monthOffset)
+        }
+        val targetMonth = firstOfMonth.get(Calendar.MONTH)
+        val targetYear = firstOfMonth.get(Calendar.YEAR)
+
+        // ICU uses Sunday=1 ... Saturday=7; Saturday-first grid needs Saturday=0.
+        val leadingDays = firstOfMonth.get(Calendar.DAY_OF_WEEK) % 7
+        val cursor = (firstOfMonth.clone() as PersianCalendar).apply {
+            add(Calendar.DAY_OF_MONTH, -leadingDays)
+        }
+
+        return List(42) {
+            val day = CalendarDay(
+                timestamp = cursor.timeInMillis,
+                dayNumber = cursor.get(Calendar.DAY_OF_MONTH),
+                belongsToVisibleMonth = cursor.get(Calendar.MONTH) == targetMonth &&
+                    cursor.get(Calendar.YEAR) == targetYear
+            )
+            cursor.add(Calendar.DAY_OF_MONTH, 1)
+            day
+        }
+    }
+
+    fun timestampForDay(monthOffset: Int, day: Int, hour: Int = 9, minute: Int = 0): Long {
+        return PersianCalendar().apply {
+            timeInMillis = System.currentTimeMillis()
+            set(Calendar.DAY_OF_MONTH, 1)
+            add(Calendar.MONTH, monthOffset)
+            set(Calendar.DAY_OF_MONTH, day.coerceAtLeast(1))
+            set(Calendar.HOUR_OF_DAY, hour.coerceIn(0, 23))
+            set(Calendar.MINUTE, minute.coerceIn(0, 59))
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+    }
+
+    fun withTime(dateTimestamp: Long, hour: Int, minute: Int): Long =
+        PersianCalendar().apply {
+            timeInMillis = dateTimestamp
+            set(Calendar.HOUR_OF_DAY, hour.coerceIn(0, 23))
+            set(Calendar.MINUTE, minute.coerceIn(0, 59))
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+
+    fun timeLabel(timestamp: Long): String {
+        val calendar = PersianCalendar().apply { timeInMillis = timestamp }
+        return String.format(Locale.ROOT, "%02d:%02d", calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE)).toPersianDigits()
+    }
+
+    fun dayOfMonth(timestamp: Long): Int = PersianCalendar().apply { timeInMillis = timestamp }.get(Calendar.DAY_OF_MONTH)
+
+    private fun String.toPersianDigits(): String = map { char ->
+        if (char in '0'..'9') ('۰'.code + (char - '0')).toChar() else char
+    }.joinToString("")
+}
