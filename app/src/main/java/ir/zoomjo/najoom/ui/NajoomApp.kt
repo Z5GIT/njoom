@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -124,7 +125,7 @@ fun NajoomApp() {
 
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
-        LocalDensity provides LocalDensity.current.copy(fontScale = textScale)
+        LocalDensity provides Density(LocalDensity.current.density, textScale)
     ) {
         MaterialTheme(colorScheme = colors) {
             Scaffold(

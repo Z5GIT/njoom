@@ -26,7 +26,7 @@ object PersianCalendarUtils {
             set(Calendar.DAY_OF_MONTH, 1)
             add(Calendar.MONTH, monthOffset)
         }
-        return "${monthNames[calendar.get(Calendar.MONTH)]} ${calendar.get(Calendar.YEAR).toPersianDigits()}"
+        return "${monthNames[calendar.get(Calendar.MONTH)]} ${calendar.get(Calendar.YEAR).toString().toPersianDigits()}"
     }
 
     fun dateKey(timestamp: Long): String {
