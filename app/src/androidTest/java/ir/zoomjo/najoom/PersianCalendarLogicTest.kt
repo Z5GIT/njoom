@@ -1,7 +1,8 @@
 package ir.zoomjo.najoom
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import android.icu.util.PersianCalendar
+import android.icu.util.Calendar as IcuCalendar
+import android.icu.util.ULocale
 import ir.zoomjo.najoom.calendar.PersianCalendarUtils
 import java.util.Calendar
 import org.junit.Assert.assertEquals
@@ -16,7 +17,7 @@ class PersianCalendarLogicTest {
         val grid = PersianCalendarUtils.monthGrid(0)
         assertEquals(42, grid.size)
         assertEquals(42, grid.map { PersianCalendarUtils.dateKey(it.timestamp) }.distinct().size)
-        val firstWeekday = PersianCalendar().apply { timeInMillis = grid.first().timestamp }.get(Calendar.DAY_OF_WEEK)
+        val firstWeekday = IcuCalendar.getInstance(ULocale("fa_IR@calendar=persian")).apply { timeInMillis = grid.first().timestamp }.get(Calendar.DAY_OF_WEEK)
         assertEquals(Calendar.SATURDAY, firstWeekday)
         assertTrue(grid.any { it.belongsToVisibleMonth })
     }

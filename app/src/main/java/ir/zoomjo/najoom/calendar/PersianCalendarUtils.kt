@@ -1,6 +1,7 @@
 package ir.zoomjo.najoom.calendar
 
-import android.icu.util.PersianCalendar
+import android.icu.util.Calendar as IcuCalendar
+import android.icu.util.ULocale
 import java.util.Calendar
 import java.util.Locale
 
@@ -11,13 +12,16 @@ data class CalendarDay(
 )
 
 object PersianCalendarUtils {
+    private fun persianCalendar(): IcuCalendar =
+        IcuCalendar.getInstance(ULocale("fa_IR@calendar=persian"))
+
     private val monthNames = listOf(
         "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
         "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
     )
 
     fun monthTitle(monthOffset: Int): String {
-        val calendar = PersianCalendar().apply {
+        val calendar = persianCalendar().apply {
             timeInMillis = System.currentTimeMillis()
             set(Calendar.DAY_OF_MONTH, 1)
             add(Calendar.MONTH, monthOffset)
@@ -26,7 +30,7 @@ object PersianCalendarUtils {
     }
 
     fun dateKey(timestamp: Long): String {
-        val calendar = PersianCalendar().apply { timeInMillis = timestamp }
+        val calendar = persianCalendar().apply { timeInMillis = timestamp }
         return String.format(
             Locale.ROOT,
             "%04d-%02d-%02d",
@@ -37,7 +41,7 @@ object PersianCalendarUtils {
     }
 
     fun dateLabel(timestamp: Long): String {
-        val calendar = PersianCalendar().apply { timeInMillis = timestamp }
+        val calendar = persianCalendar().apply { timeInMillis = timestamp }
         val day = calendar.get(Calendar.DAY_OF_MONTH)
         val month = monthNames[calendar.get(Calendar.MONTH)]
         val year = calendar.get(Calendar.YEAR)
@@ -45,7 +49,7 @@ object PersianCalendarUtils {
     }
 
     fun monthGrid(monthOffset: Int): List<CalendarDay> {
-        val firstOfMonth = PersianCalendar().apply {
+        val firstOfMonth = persianCalendar().apply {
             timeInMillis = System.currentTimeMillis()
             set(Calendar.DAY_OF_MONTH, 1)
             add(Calendar.MONTH, monthOffset)
@@ -55,7 +59,7 @@ object PersianCalendarUtils {
 
         // ICU uses Sunday=1 ... Saturday=7; Saturday-first grid needs Saturday=0.
         val leadingDays = firstOfMonth.get(Calendar.DAY_OF_WEEK) % 7
-        val cursor = (firstOfMonth.clone() as PersianCalendar).apply {
+        val cursor = (firstOfMonth.clone() as IcuCalendar).apply {
             add(Calendar.DAY_OF_MONTH, -leadingDays)
         }
 
@@ -72,7 +76,7 @@ object PersianCalendarUtils {
     }
 
     fun timestampForDay(monthOffset: Int, day: Int, hour: Int = 9, minute: Int = 0): Long {
-        return PersianCalendar().apply {
+        return persianCalendar().apply {
             timeInMillis = System.currentTimeMillis()
             set(Calendar.DAY_OF_MONTH, 1)
             add(Calendar.MONTH, monthOffset)
@@ -85,7 +89,7 @@ object PersianCalendarUtils {
     }
 
     fun withTime(dateTimestamp: Long, hour: Int, minute: Int): Long =
-        PersianCalendar().apply {
+        persianCalendar().apply {
             timeInMillis = dateTimestamp
             set(Calendar.HOUR_OF_DAY, hour.coerceIn(0, 23))
             set(Calendar.MINUTE, minute.coerceIn(0, 59))
@@ -94,11 +98,11 @@ object PersianCalendarUtils {
         }.timeInMillis
 
     fun timeLabel(timestamp: Long): String {
-        val calendar = PersianCalendar().apply { timeInMillis = timestamp }
+        val calendar = persianCalendar().apply { timeInMillis = timestamp }
         return String.format(Locale.ROOT, "%02d:%02d", calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE)).toPersianDigits()
     }
 
-    fun dayOfMonth(timestamp: Long): Int = PersianCalendar().apply { timeInMillis = timestamp }.get(Calendar.DAY_OF_MONTH)
+    fun dayOfMonth(timestamp: Long): Int = persianCalendar().apply { timeInMillis = timestamp }.get(Calendar.DAY_OF_MONTH)
 
     private fun String.toPersianDigits(): String = map { char ->
         if (char in '0'..'9') ('۰'.code + (char - '0')).toChar() else char
